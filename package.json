@@ -1,8 +1,14 @@
 {
-  "name": "@roseratugo/rpg",
-  "version": "1.1.0",
+  "name": "RPG",
+  "version": "1.1.1",
   "description": "Fantasy RPG-style theme with hexagonal badge and gradient text",
-  "author": "roseratugo",
+  "author": "roseratugo & Tiakin",
   "license": "MIT",
-  "keywords": ["orpheus", "theme", "rpg", "fantasy", "overlay"]
+  "keywords": [
+    "orpheus",
+    "theme",
+    "rpg",
+    "fantasy",
+    "overlay"
+  ]
 }

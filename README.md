@@ -1,6 +1,6 @@
 # RPG Theme for Orpheus
 
-A fantasy RPG-style theme for [Orpheus](https://github.com/Collectif-Pixel/orpheus).
+A fantasy RPG-style theme for [Orpheus](https://github.com/Tiakin/orpheus).
 
 ## Preview
 
