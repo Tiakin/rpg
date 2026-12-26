@@ -1,194 +1,471 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Now Playing - RPG</title>
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Now Playing - RPG</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap");
 
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-            body {
-                width: 100vw;
-                height: 100vh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background: transparent;
-            }
+      .now-playing-badge {
+        position: absolute;
+        top: -1.1em;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        clip-path: inset(-0.15em -2em -0.15em -2em);
+      }
 
-            .container {
-                width: 320px;
-                font-family: 'Crimson Pro', serif;
-                position: relative;
-                background: linear-gradient(180deg, rgba(46, 47, 55, 1) 0%, rgba(39, 40, 46, 1) 100%);
-                border: 0.2em solid #27282e;
-            }
+      .hexagon-content {
+        position: relative;
+        z-index: 10;
+        height: 2em;
+        background: linear-gradient(
+          180deg,
+          rgba(81, 79, 87, 1) 0%,
+          rgba(53, 53, 63, 1) 100%
+        );
+        box-shadow:
+          inset 0 -0.07em 0 #2e2f37,
+          0 0.225em 0 #27282e,
+          inset 0 0.05em 0 #706d74,
+          0 -0.225em 0 #27282e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0.5em;
+      }
 
-            .now-playing-badge {
-                position: absolute;
-                top: -1.1em;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 5;
-                clip-path: inset(-0.15em -2em -0.15em -2em);
-            }
+      .hexagon-content span {
+        background: linear-gradient(
+          180deg,
+          rgba(249, 249, 250, 1) 0%,
+          rgba(192, 190, 194, 1) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 450;
+        font-size: 0.9em;
+      }
 
-            .hexagon-content {
-                position: relative;
-                z-index: 10;
-                height: 2em;
-                background: linear-gradient(180deg, rgba(81, 79, 87, 1) 0%, rgba(53, 53, 63, 1) 100%);
-                box-shadow:
-                    inset 0 -0.07em 0 #2e2f37,
-                    0 0.225em 0 #27282e,
-                    inset 0 0.05em 0 #706d74,
-                    0 -0.225em 0 #27282e;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 0 0.5em;
-            }
+      .hexagon-left,
+      .hexagon-right {
+        width: 1.4em;
+        height: 1.4em;
+        background: linear-gradient(
+          180deg,
+          rgba(81, 79, 87, 1) 0%,
+          rgba(53, 53, 63, 1) 100%
+        );
+        position: absolute;
+        transform: rotate(45deg);
+        transform-origin: 0 0;
+        top: 0;
+        z-index: -1;
+        outline: 0.17em solid #27282e;
+      }
 
-            .hexagon-content span {
-                background: linear-gradient(180deg, rgba(249, 249, 250, 1) 0%, rgba(192, 190, 194, 1) 100%);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                font-weight: 450;
-                font-size: 0.9em;
-            }
+      .hexagon-left {
+        left: 0;
+      }
 
-            .hexagon-left,
-            .hexagon-right {
-                width: 1.4em;
-                height: 1.4em;
-                background: linear-gradient(180deg, rgba(81, 79, 87, 1) 0%, rgba(53, 53, 63, 1) 100%);
-                position: absolute;
-                transform: rotate(45deg);
-                transform-origin: 0 0;
-                top: 0;
-                z-index: -1;
-                outline: 0.17em solid #27282e;
-            }
+      .hexagon-right {
+        right: -1.4em;
+      }
 
-            .hexagon-left {
-                left: 0;
-            }
+      .music-body {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+      }
 
-            .hexagon-right {
-                right: -1.4em;
-            }
+      .title {
+        font-weight: 700;
+        background: linear-gradient(
+          180deg,
+          rgba(229, 196, 140, 1) 0%,
+          rgba(193, 163, 118, 1) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 1em;
+      }
 
-            .music-body {
-                display: flex;
-                align-items: center;
-                gap: 1em;
-            }
+      .artist {
+        font-size: 0.8em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        background: linear-gradient(
+          180deg,
+          rgba(249, 249, 250, 1) 0%,
+          rgba(192, 190, 194, 1) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 450;
+        margin-top: 0.1em;
+      }
 
-            .cover {
-                width: 4.5em;
-                height: 4.5em;
-                object-fit: cover;
-                border-right: 0.2em solid #27282e;
-            }
+      .hidden {
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
 
-            .music-info {
-                display: flex;
-                flex-direction: column;
-                width: calc(100% - 5.5em);
-                overflow: hidden;
-                padding: 0.8em 0.5em 0.5em 0;
-            }
+      .visible {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+      body {
+        background: transparent;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .orpheus-stage {
+        width: 320px;
+        flex: none;
+        transform-origin: center;
+      }
+      .container {
+        font-family: "Crimson Pro", serif;
+        position: relative;
+        background: linear-gradient(
+          180deg,
+          rgba(46, 47, 55, 1) 0%,
+          rgba(39, 40, 46, 1) 100%
+        );
+        border: 0.2em solid #27282e;
+        width: 100%;
+        max-width: none;
+        opacity: 0;
+        transform: none;
+        transition: background-color 0.5s ease;
+      }
+      .container.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .music-info {
+        display: flex;
+        flex-direction: column;
+        width: calc(100% - 5.5em);
+        overflow: hidden;
+        padding: 0.8em 0.5em 0.5em 0;
+        min-width: 0;
+      }
+      img:not([src]) {
+        visibility: hidden;
+      }
+      .title {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: clip;
+      }
+      .title-track {
+        display: inline-flex;
+        gap: 40px;
+        min-width: 100%;
+        vertical-align: top;
+      }
+      .title-track > span {
+        flex: none;
+      }
+      #titleClone {
+        display: none;
+      }
+      .is-overflowing #titleClone {
+        display: inline;
+      }
+      .is-overflowing .title-track {
+        animation: orpheus-marquee 10s linear infinite;
+      }
+      @keyframes orpheus-marquee {
+        0%,
+        15% {
+          transform: translateX(0);
+        }
+        85%,
+        100% {
+          transform: translateX(calc(-50% - 20px));
+        }
+      }
+      .orpheus-progress {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        margin-top: 5px;
+        color: #d4ae73;
+        font: 10px/1.2 sans-serif;
+      }
+      .orpheus-time {
+        flex: none;
+        font-variant-numeric: tabular-nums;
+      }
+      .orpheus-progress-bar {
+        flex: 1;
+        min-width: 0;
+        height: 5px;
+        background: rgba(128, 128, 128, 0.55);
+        overflow: hidden;
+      }
+      .orpheus-progress-fill {
+        height: 100%;
+        width: 0;
+        background: currentColor;
+        transition: width 0.25s linear;
+      }
+      .title {
+        background: none;
+        -webkit-text-fill-color: initial;
+        color: #e5c48c;
+      }
+      .title-track > span {
+        background: linear-gradient(180deg, #e5c48c, #c1a376);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
 
-            .title {
-                font-weight: 700;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                background: linear-gradient(180deg, rgba(229, 196, 140, 1) 0%, rgba(193, 163, 118, 1) 100%);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                font-size: 1em;
-            }
-
-            .artist {
-                font-size: 0.8em;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                background: linear-gradient(180deg, rgba(249, 249, 250, 1) 0%, rgba(192, 190, 194, 1) 100%);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                font-weight: 450;
-                margin-top: 0.1em;
-            }
-
-            .hidden {
-                opacity: 0;
-                transition: opacity 0.3s ease;
-            }
-
-            .visible {
-                opacity: 1;
-                transition: opacity 0.3s ease;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container hidden" id="container">
-            <div class="now-playing-badge">
-                <div class="hexagon-left"></div>
-                <div class="hexagon-content">
-                    <span>Now playing</span>
-                </div>
-                <div class="hexagon-right"></div>
-            </div>
-            <div class="music-body">
-                <img class="cover" id="cover" alt="Album cover">
-                <div class="music-info">
-                    <div class="title" id="title"></div>
-                    <div class="artist" id="artist"></div>
-                </div>
-            </div>
+      .cover {
+        width: 4.5em;
+        object-fit: cover;
+        border-right: 0.2em solid #27282e;
+        flex-shrink: 0;
+        background-color: #222;
+        height: 5.3em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orpheus-stage" id="stage">
+      <div class="container hidden" id="container">
+        <div class="now-playing-badge">
+          <div class="hexagon-left"></div>
+          <div class="hexagon-content">
+            <span>Now playing</span>
+          </div>
+          <div class="hexagon-right"></div>
         </div>
+        <div class="music-body">
+          <img class="cover" id="cover" alt="Album cover" />
+          <div class="music-info">
+            <div class="title" id="titleWindow">
+              <span class="title-track"
+                ><span id="title"></span
+                ><span id="titleClone" aria-hidden="true"></span
+              ></span>
+            </div>
+            <div class="artist" id="artist"></div>
+            <div class="orpheus-progress">
+              <span class="orpheus-time" id="elapsed">0:00</span>
+              <div
+                class="orpheus-progress-bar"
+                role="progressbar"
+                aria-label="Playback progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="orpheus-progress-fill" id="progressFill"></div>
+              </div>
+              <span class="orpheus-time" id="duration">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const stage = document.getElementById("stage");
+      const container = document.getElementById("container");
+      const title = document.getElementById("title");
+      const titleClone = document.getElementById("titleClone");
+      const titleWindow = document.getElementById("titleWindow");
+      const artist = document.getElementById("artist");
+      const elapsed = document.getElementById("elapsed");
+      const duration = document.getElementById("duration");
+      const progressFill = document.getElementById("progressFill");
+      const progressBar = document.querySelector(".orpheus-progress-bar");
+      const cover = document.getElementById("cover");
 
-        <script>
-            const container = document.getElementById('container');
-            const cover = document.getElementById('cover');
-            const title = document.getElementById('title');
-            const artist = document.getElementById('artist');
+      const lifecycleTarget = container;
+      let currentCover = null;
+      let hasData = false;
+      let startPending = false;
+      let lifecycleAnimation = null;
 
-            function updateTrack(data) {
-                if (data.title) {
-                    title.textContent = data.title;
-                    artist.textContent = data.artist || 'Unknown Artist';
-                    if (data.coverUrl) {
-                        cover.src = data.coverUrl;
-                    }
-                    container.classList.remove('hidden');
-                    container.classList.add('visible');
-                }
-            }
+      function fitStage() {
+        const scale = Math.max(
+          0,
+          Math.min(
+            1,
+            (window.innerWidth - 24) / stage.offsetWidth,
+            (window.innerHeight - 24) / stage.offsetHeight,
+          ),
+        );
+        stage.style.transform = `scale(${scale})`;
+        updateTitleAnimation();
+      }
 
-            const eventSource = new EventSource('/api/stream');
+      function updateTitleAnimation() {
+        titleWindow.classList.toggle(
+          "is-overflowing",
+          title.scrollWidth > titleWindow.clientWidth,
+        );
+      }
 
-            eventSource.addEventListener('track', (event) => {
-                const data = JSON.parse(event.data);
-                updateTrack(data);
-            });
+      function cancelLifecycle() {
+        if (lifecycleAnimation) lifecycleAnimation.cancel();
+        lifecycleAnimation = null;
+      }
 
-            fetch('/api/now-playing')
-                .then(res => res.json())
-                .then(updateTrack)
-                .catch(console.error);
-        </script>
-    </body>
+      function startAnimation() {
+        startPending = false;
+        cancelLifecycle();
+        lifecycleAnimation = lifecycleTarget.animate(
+          [
+            { opacity: 0, transform: "translateY(15px) scale(0.95)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 450, easing: "ease-out" },
+        );
+        return lifecycleAnimation.finished.catch((error) => {
+          if (error.name !== "AbortError") throw error;
+        });
+      }
+
+      window.addEventListener("orpheus:start", (event) => {
+        event.preventDefault();
+        cancelLifecycle();
+        if (hasData) {
+          const finished = startAnimation();
+          event.detail?.waitUntil?.(finished);
+        } else {
+          startPending = true;
+        }
+      });
+
+      window.addEventListener("orpheus:stop", (event) => {
+        event.preventDefault();
+        startPending = false;
+        cancelLifecycle();
+        if (!hasData) return;
+        const exit = lifecycleTarget.animate(
+          [
+            { opacity: 1, transform: "none" },
+            { opacity: 0, transform: "translateY(15px) scale(0.95)" },
+          ],
+          { duration: 500, easing: "ease-in-out", fill: "forwards" },
+        );
+        lifecycleAnimation = exit;
+
+        const finished = exit.finished;
+
+        const completion = finished.catch((error) => {
+          if (error.name !== "AbortError")
+            console.error("Lifecycle animation failed:", error);
+        });
+        event.detail?.waitUntil?.(completion);
+      });
+
+      function formatTime(value) {
+        const number = Number(value);
+        const seconds = Number.isFinite(number)
+          ? Math.max(0, Math.floor(number))
+          : 0;
+        return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      }
+
+      function updateArtwork(url) {
+        if (url === currentCover) return;
+        currentCover = url;
+        cover.onerror = () => {
+          if (currentCover === url) cover.removeAttribute("src");
+          console.error("Failed to load album cover:", url);
+        };
+        if (url) cover.src = url;
+        else cover.removeAttribute("src");
+      }
+
+      function updateUI(data) {
+        if (!data || !data.title) {
+          hasData = false;
+          container.classList.remove("visible");
+
+          return;
+        }
+        hasData = true;
+        title.textContent = data.title;
+        titleClone.textContent = data.title;
+        artist.textContent = data.artist || "Unknown Artist";
+
+        updateArtwork(data.coverUrl || "");
+
+        const total = Number(data.duration);
+        const position = Number(data.elapsedTime);
+        const progress =
+          Number.isFinite(total) && total > 0 && Number.isFinite(position)
+            ? Math.max(0, Math.min(1, position / total))
+            : 0;
+        elapsed.textContent = formatTime(position);
+        duration.textContent = formatTime(total);
+        progressFill.style.width = `${progress * 100}%`;
+        progressBar.setAttribute(
+          "aria-valuenow",
+          String(Math.round(progress * 100)),
+        );
+        container.classList.add("visible");
+        if (startPending) startAnimation();
+        requestAnimationFrame(fitStage);
+      }
+
+      let receivedTrack = false;
+      function connectSSE() {
+        const stream = new EventSource("/api/stream");
+        stream.addEventListener("track", (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            receivedTrack = true;
+            updateUI(data);
+          } catch (error) {
+            console.error("Failed to process track data:", error);
+          }
+        });
+        stream.onerror = () => {
+          stream.close();
+          setTimeout(connectSSE, 2000);
+        };
+      }
+
+      fetch("/api/now-playing")
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then((data) => {
+          if (!receivedTrack) updateUI(data);
+        })
+        .catch((error) =>
+          console.error("Failed to load current track:", error),
+        );
+      window.addEventListener("resize", fitStage);
+      if (document.fonts) document.fonts.ready.then(fitStage);
+      fitStage();
+      connectSSE();
+    </script>
+  </body>
 </html>

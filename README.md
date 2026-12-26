@@ -14,13 +14,6 @@ Dark theme with hexagonal "Now Playing" badge and golden gradient text. Perfect 
 - Dark fantasy color scheme
 - Smooth fade transitions
 
-## Installation
-
-```bash
-orpheus add @roseratugo/rpg
-orpheus use @roseratugo/rpg
-```
-
 ## License
 
 MIT
